@@ -5,15 +5,15 @@ const QUIZ_SIZE = 5;
 const PASS_RATIO = 0.6;
 
 const VIDEOS = {
-  1: { query: "C# кіріспе бірінші программа Hello World", id: "" },
-  2: { query: "C# айнымалылар және деректер типтері int double string", id: "" },
-  3: { query: "C# Console.ReadLine Console.WriteLine енгізу шығару", id: "" },
-  4: { query: "C# операторлар арифметикалық логикалық", id: "" },
-  5: { query: "C# if else switch шартты операторлар", id: "" },
-  6: { query: "C# циклдар for while do while", id: "" },
-  7: { query: "C# массивтер array foreach", id: "" },
-  8: { query: "C# әдістер функциялар static void return", id: "" },
-  9: { query: "C# файлдармен жұмыс StreamWriter StreamReader", id: "" }
+  1: { query: "C# кіріспе бірінші программа Hello World", id: "JJJQVmqSlGw" },
+  2: { query: "C# айнымалылар және деректер типтері int double string", id: "353l_S2NQXc" },
+  3: { query: "C# Console.ReadLine Console.WriteLine енгізу шығару", id: "Xeid_fRsTrU" },
+  4: { query: "C# операторлар арифметикалық логикалық", id: "1RDJe48Rgpo" },
+  5: { query: "C# if else switch шартты операторлар", id: "OreRoEfs2mw" },
+  6: { query: "C# циклдар for while do while", id: "yeI07dThlVY" },
+  7: { query: "C# массивтер array foreach", id: "YpRSnUkepv8" },
+  8: { query: "C# әдістер функциялар static void return", id: "XxqBQp2FxVY" },
+  9: { query: "C# файлдармен жұмыс StreamWriter StreamReader", id: "ceoA7_4TljE" }
 };
 
 function _ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
