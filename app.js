@@ -182,8 +182,10 @@ function makeVideo(id) {
     wrap.appendChild(f);
     box.appendChild(wrap);
   }
-  const a = el("a", "btn secondary video-link", "▶ YouTube-тан осы тақырып бойынша бейне іздеу");
-  a.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(v.query);
+  const a = el("a", "btn secondary video-link", v.id ? "▶ YouTube-та ашу" : "▶ YouTube-тан осы тақырып бойынша бейне іздеу");
+  a.href = v.id
+    ? "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id)
+    : "https://www.youtube.com/results?search_query=" + encodeURIComponent(v.query);
   a.target = "_blank";
   a.rel = "noopener noreferrer";
   box.appendChild(a);
