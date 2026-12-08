@@ -1,14 +1,13 @@
 // ============================================================
-//  FIREBASE БАПТАУЫ — мына мәндерді өз жобаңыздікімен ауыстырыңыз
-//  (Firebase Console -> Project settings -> Your apps -> Web app)
+//  FIREBASE БАПТАУЫ
 // ============================================================
 const FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyDuMiS5G788cRYsyANSp1O9ohUE_zXgQdw",
+  authDomain: "csharp-course.firebaseapp.com",
+  projectId: "csharp-course",
+  appId: "1:526254982163:web:370975d1f1b7842ee36be6"
 };
 
 // Админдердің Google email-дері (барлық студенттің нәтижесін көреді).
 // Дәл осы email-ді firestore.rules файлында да жазу керек.
-const ADMIN_EMAILS = ["ADMIN_EMAIL_HERE"];
+const ADMIN_EMAILS = ["zhumagozhaedige@gmail.com"];
