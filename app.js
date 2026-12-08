@@ -148,6 +148,8 @@ function openLesson(id) {
   intro.innerHTML = lesson.intro;
   contentEl.append(el("div", "lesson-kicker", id + "-сабақ"), el("h1", null, lesson.title), intro);
 
+  contentEl.appendChild(makeVideo(id));
+
   lesson.sections.forEach(function (sec) {
     contentEl.appendChild(el("h2", null, sec.h));
     const p = el("div");
@@ -162,6 +164,30 @@ function openLesson(id) {
   renderSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
   try { history.replaceState(null, "", "#lesson-" + id); } catch (e) {}
+}
+
+function makeVideo(id) {
+  const v = (typeof VIDEOS !== "undefined" && VIDEOS[id]) || null;
+  const box = el("section", "video-box");
+  box.appendChild(el("h2", null, "Бейне сабақ"));
+  if (!v) return box;
+  if (v.id) {
+    const wrap = el("div", "video-frame");
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id);
+    f.title = "Бейне сабақ";
+    f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.loading = "lazy";
+    wrap.appendChild(f);
+    box.appendChild(wrap);
+  }
+  const a = el("a", "btn secondary video-link", "▶ YouTube-тан осы тақырып бойынша бейне іздеу");
+  a.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(v.query);
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  box.appendChild(a);
+  return box;
 }
 
 function makeCodeBox(code) {
@@ -199,7 +225,9 @@ function makeQuiz(lesson) {
   const box = el("section", "quiz");
   box.appendChild(el("h2", null, "Білімді тексеру"));
 
-  lesson.quiz.forEach(function (item, qi) {
+  const quiz = generateQuiz(lesson);
+  box._quiz = quiz;
+  quiz.forEach(function (item, qi) {
     const q = el("div", "question");
     q.appendChild(el("div", "question-text", (qi + 1) + ". " + item.q));
     item.options.forEach(function (opt, oi) {
@@ -236,10 +264,11 @@ function makeQuiz(lesson) {
 
 async function checkQuiz(lesson, box, resultEl, checkBtn, retryBtn) {
   const questions = box.querySelectorAll(".question");
+  const quiz = box._quiz;
   let correct = 0;
   let answered = 0;
 
-  lesson.quiz.forEach(function (item, qi) {
+  quiz.forEach(function (item, qi) {
     const qEl = questions[qi];
     const options = qEl.querySelectorAll(".option");
     const chosen = qEl.querySelector("input:checked");
@@ -256,14 +285,14 @@ async function checkQuiz(lesson, box, resultEl, checkBtn, retryBtn) {
     qEl.querySelector(".explain").textContent = item.explain;
   });
 
-  if (answered < lesson.quiz.length) {
+  if (answered < quiz.length) {
     resultEl.className = "result fail";
     resultEl.textContent = "Барлық сұраққа жауап беріңіз.";
     return;
   }
 
-  const total = lesson.quiz.length;
-  const passed = correct >= Math.ceil(total * 0.6);
+  const total = quiz.length;
+  const passed = correct >= Math.ceil(total * PASS_RATIO);
   resultEl.className = "result " + (passed ? "pass" : "fail");
   resultEl.textContent = "Нәтиже: " + correct + " / " + total +
     (passed ? " — сабақ өтілді!" : " — қайталап көріңіз.");
@@ -355,10 +384,10 @@ function renderAdminTable(rows) {
     tr.appendChild(el("td", st.done === LESSONS.length ? "ok-cell" : null, st.done + " / " + LESSONS.length));
     LESSONS.forEach(function (l) {
       const cell = p[l.id];
-      const td = el("td", cell && cell.done ? "ok-cell" : "", cell ? cell.best + "/" + l.quiz.length : "–");
+      const td = el("td", cell && cell.done ? "ok-cell" : "", cell ? cell.best + "/" + QUIZ_SIZE : "–");
       tr.appendChild(td);
     });
-    tr.appendChild(el("td", null, st.score + " / " + (LESSONS.length * 3)));
+    tr.appendChild(el("td", null, st.score + " / " + (LESSONS.length * QUIZ_SIZE)));
     tr.appendChild(el("td", null, st.last));
     table.appendChild(tr);
   });
@@ -375,7 +404,7 @@ function downloadCsv(rows) {
     const st = rowStats(r);
     const p = r.progress || {};
     const cols = [r.name || "", r.email || "", st.done + "/" + LESSONS.length]
-      .concat(LESSONS.map(function (l) { return p[l.id] ? p[l.id].best + "/" + l.quiz.length : "-"; }))
+      .concat(LESSONS.map(function (l) { return p[l.id] ? p[l.id].best + "/" + QUIZ_SIZE : "-"; }))
       .concat([st.score]);
     lines.push(cols.map(esc).join(","));
   });
