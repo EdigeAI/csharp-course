@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C# негіздері</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <button id="menuBtn" class="menu-btn" aria-label="Сабақтар тізімі">&#9776;</button>
+    <div class="brand">C<span>#</span> негіздері</div>
+    <div class="progress-wrap" title="Жалпы прогресс">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <span id="progressText" class="progress-text">0 / 9</span>
+    </div>
+    <div id="userBox" class="user-box" hidden>
+      <img id="userPhoto" class="user-photo" alt="" referrerpolicy="no-referrer">
+      <span id="userName" class="user-name"></span>
+      <button id="logoutBtn" class="link-btn">Шығу</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-title">Сабақтар</div>
+      <nav id="lessonList" class="lesson-list"></nav>
+      <button id="adminBtn" class="lesson-item admin-item" hidden>
+        <span class="lesson-num">&#9733;</span><span>Студенттер нәтижесі</span>
+      </button>
+      <button id="resetBtn" class="reset-btn">Прогресті тазалау</button>
+    </aside>
+
+    <main id="content" class="content"></main>
+  </div>
+
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand big">C<span>#</span> негіздері</div>
+      <p id="loginText">Жүктелуде...</p>
+      <button id="loginBtn" class="btn" hidden>Google арқылы кіру</button>
+      <p id="loginError" class="login-error"></p>
+    </div>
+  </div>
+
+  <script src="lessons.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
